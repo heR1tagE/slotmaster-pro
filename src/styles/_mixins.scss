@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+@mixin button-glow($color: $primary-color) {
+  box-shadow: 0 0 10px $color;
+  transition: box-shadow 0.3s ease;
+  &:hover {
+    box-shadow: 0 0 20px $color;
+  }
+}
+
+@mixin responsive-grid($cols: 3) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: 10px;
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}

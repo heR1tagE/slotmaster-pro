@@ -1,0 +1,157 @@
+/* Варіант 2: Яскравий стиль */
+.App {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Verdana', sans-serif;
+  position: relative; /* for top-right button positioning */
+}
+
+h1 {
+  color: #ffeb3b;
+  font-size: 3em;
+  text-shadow: 2px 2px 4px #000;
+  margin-bottom: 20px;
+}
+
+.SlotMachine, .BalanceDisplay, .HistoryPanel {
+  margin: 15px auto;
+  max-width: 800px;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #ff9800;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Стилі для SlotMachine компонента */
+.slot-machine {
+  background-color: #fff;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slot-machine canvas {
+  border: 2px solid #ff9800;
+  background: #333;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+}
+
+.spin-btn {
+  padding: 10px 20px;
+  font-size: 1.2em;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.spin-btn:hover {
+  background-color: #f57c00;
+}
+
+.spin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.speed-btn {
+  padding: 10px 20px;
+  font-size: 1.2em;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.speed-btn:hover {
+  background-color: #1976d2;
+}
+
+.BalanceDisplay {
+  font-size: 1.5em;
+  color: #4caf50;
+}
+
+.HistoryPanel {
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 15px auto;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #ff9800;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.HistoryPanel h3 {
+  margin-top: 0;
+  color: #ffeb3b;
+}
+
+.HistoryPanel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.HistoryPanel li {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+/* Анімація та ефекти */
+.slot-machine.spin {
+  animation: spinReels 1.5s ease-in-out infinite;
+}
+
+@keyframes spinReels {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+.slot-machine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.7) 0%, transparent 70%);
+  animation: glow 3s ease-in-out infinite;
+  z-index: -1;
+}
+
+/* Replenish button in the top-right corner */
+.replenish-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.replenish-btn:hover {
+  background-color: #43a047;
+}
+
+@keyframes glow {
+  0% { transform: scale(0); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+  100% { transform: scale(0); opacity: 0.8; }
+}

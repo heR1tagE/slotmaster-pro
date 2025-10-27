@@ -1,0 +1,56 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.slot-machine {
+  @include responsive-grid(3);
+  background: $bg-color;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  canvas {
+    border: 2px solid $primary-color;
+    background: #333;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+  }
+
+  .spin-btn {
+    @include button-glow;
+    padding: 10px 20px;
+    font-family: $font;
+    font-size: 18px;
+    background: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 320px) {
+      font-size: 16px;
+      padding: 8px 16px;
+    }
+  }
+}
+
+.balance,
+.history {
+  font-family: $font;
+  color: white;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+
+  @media (max-width: 320px) {
+    font-size: 12px;
+  }
+}
